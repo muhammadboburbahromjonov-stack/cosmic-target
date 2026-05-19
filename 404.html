@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uz-Latn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#03030a" />
+<meta name="robots" content="noindex" />
+<title>404 — Sahifa topilmadi | Muhammadbobur Targetolog</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    color: #e8ecff;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #0a0f2a 0%, #050516 40%, #020206 80%);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .wrap { max-width: 540px; }
+  .hole {
+    width: 180px; height: 180px;
+    margin: 0 auto 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #000 55%, transparent 100%);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    box-shadow:
+      0 0 60px 8px rgba(0, 212, 255, 0.4),
+      inset 0 0 60px 6px rgba(255, 184, 0, 0.25);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 60px 8px rgba(0,212,255,.4), inset 0 0 60px 6px rgba(255,184,0,.25); }
+    50%      { box-shadow: 0 0 90px 14px rgba(0,212,255,.6), inset 0 0 80px 10px rgba(255,184,0,.4); }
+  }
+  h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 800;
+    background: linear-gradient(120deg, #ffb800 0%, #ffd45e 40%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 18px;
+  }
+  p {
+    color: #9aa3c7;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: #ffb800;
+    color: #03030a;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 0 24px rgba(255, 184, 0, 0.4);
+    transition: transform 0.2s ease;
+  }
+  a:hover { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hole" aria-hidden="true"></div>
+    <h1>404</h1>
+    <p>Bu sahifa qora tuynuk ichiga tushib ketibdi. Iltimos, bosh sahifaga qayting.</p>
+    <a href="/">← Bosh sahifaga qaytish</a>
+  </div>
+</body>
+</html>

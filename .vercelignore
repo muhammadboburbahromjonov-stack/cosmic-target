@@ -1,0 +1,7 @@
+.git
+.gitignore
+.claude
+video_frames
+chrome_proxy.exe
+README.md
+*.md

@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.vercel
+.env
+.env.local
+node_modules/
+video_frames/
+chrome_proxy.exe
+setup/apps-script.js
