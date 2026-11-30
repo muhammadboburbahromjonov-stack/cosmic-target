@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz-Latn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>Sanatoriy Ketish Hisobi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: bitta ustun, 3 ta katta qadam ketma-ket, oxirida katta natija */
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --ink:#14221c; --muted:#56685f; --line:#cfdbd4;
+  --pine:#1d5c45; --pine-soft:#e1efe7; --on-pine:#ffffff; --minus:#a8461c; --minus-soft:#fbeee7;
+  --font:"Golos Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1714; --card:#17221d; --ink:#eaf2ed; --muted:#9db0a6; --line:#2d3e36;
+  --pine:#6fc7a1; --pine-soft:#1c3329; --on-pine:#0f1714; --minus:#f2a27c; --minus-soft:#3a2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1714; --card:#17221d; --ink:#eaf2ed; --muted:#9db0a6; --line:#2d3e36;
+  --pine:#6fc7a1; --pine-soft:#1c3329; --on-pine:#0f1714; --minus:#f2a27c; --minus-soft:#3a2219; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:19px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;display:grid;gap:18px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:30px;margin:0;line-height:1.15;text-wrap:balance}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.step{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;margin:0}
+.step i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pine);color:var(--on-pine);font-size:20px;flex:none}
+label{display:grid;gap:6px;font-weight:600}
+input{font:inherit;font-size:22px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+input:focus,button:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+.daysbox{background:var(--pine-soft);border-radius:12px;padding:14px 16px;font-size:24px;font-weight:600;text-align:center}
+.daysbox b{font-size:40px;color:var(--pine)}
+.daysbox.bad{background:var(--minus-soft);color:var(--minus);font-size:20px}
+.med{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--line)}
+.med:last-child{border-bottom:0}
+.med .name{font-weight:600;overflow-wrap:anywhere}
+.med .price{color:var(--muted);font-size:16px}
+.med.on .name{color:var(--pine)}
+.counter{display:flex;align-items:center;gap:8px}
+.counter b{min-width:44px;text-align:center;font-size:26px;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.round{width:54px;height:54px;font-size:30px;line-height:1;display:grid;place-items:center;padding:0}
+.round.plus{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+.round.minus{background:var(--minus-soft);border-color:var(--minus-soft);color:var(--minus)}
+.big{width:100%;padding:16px;font-size:21px}
+.big.green{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+.addform{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:14px}
+.del{border:0;background:transparent;color:var(--minus);font-size:16px;padding:4px 0;text-decoration:underline;justify-self:start}
+.result{background:var(--pine);color:var(--on-pine);border-color:var(--pine)}
+.result .step i{background:var(--on-pine);color:var(--pine)}
+.rows{display:grid;gap:6px;font-size:18px}
+.row{display:flex;justify-content:space-between;gap:12px}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.totalbox{border-top:2px dashed currentColor;padding-top:12px;text-align:center}
+.totalbox div{font-size:20px}
+.totalbox b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}
+.result .big{background:var(--on-pine);color:var(--pine);border-color:var(--on-pine)}
+.result .big.light{background:transparent;color:var(--on-pine);border-color:var(--on-pine)}
+.msg{text-align:center;font-size:18px;min-height:26px;font-weight:600}
+textarea{font:inherit;font-size:16px;width:100%;height:200px;border-radius:10px;padding:10px;color:var(--ink);background:var(--card)}
+.tip{color:var(--muted);font-size:16px;margin:0}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.rooms{grid-template-columns:1fr}}
+.room{padding:16px 10px;display:grid;gap:4px;text-align:center}
+.room span{font-size:22px;font-weight:700}
+.room small{font-size:15px;color:var(--muted);font-weight:500}
+.room.on{background:var(--pine);border-color:var(--pine);color:var(--on-pine)}
+.room.on small{color:var(--on-pine)}
+.row.sub{font-weight:700;border-top:1px solid currentColor;padding-top:6px}
+.row span:first-child{min-width:0;overflow-wrap:anywhere}
+.bar{display:none}
+@media (max-width:700px){
+  body{font-size:18px}
+  h1{font-size:26px}
+  .card{padding:16px;border-radius:14px}
+  .step{font-size:20px}
+  .med .name{font-size:17px}
+  .round{width:50px;height:50px}
+  .totalbox b{font-size:36px}
+  .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--pine);color:var(--on-pine);border:0;border-radius:0;font:inherit;text-align:left;
+    padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .bar small{display:block;font-size:14px;font-weight:500}
+  .bar b{font-size:24px;font-variant-numeric:tabular-nums}
+  .bar span:last-child{font-size:15px;font-weight:600;white-space:nowrap;border:2px solid var(--on-pine);border-radius:10px;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Ketish hisobi</h1>
+
+  <section class="card">
+    <p class="step"><i>1</i>Mijozning ismi</p>
+    <input id="fio" type="text" placeholder="Ismini yozing" autocomplete="off">
+  </section>
+
+  <section class="card">
+    <p class="step"><i>2</i>Qachon keldi, qachon ketyapti?</p>
+    <div class="two">
+      <label>Kelgan kuni<input id="dIn" type="date"></label>
+      <label>Ketgan kuni<input id="dOut" type="date"></label>
+    </div>
+    <div class="daysbox" id="daysBox">Kelgan kunini tanlang</div>
+  </section>
+
+  <section class="card">
+    <p class="step"><i>3</i>Qaysi xonada yotdi?</p>
+    <div class="rooms" id="rooms"></div>
+    <div class="med" style="border:0;padding-bottom:0">
+      <div class="name">Necha kishi yotdi?</div>
+      <div class="counter"><button class="round minus" id="pMinus" type="button" aria-label="Kamaytirish">−</button><b id="pNum">1</b><button class="round plus" id="pPlus" type="button" aria-label="Qo'shish">+</button></div>
+    </div>
+    <button class="del" id="editPrices" type="button">Xona narxlarini o'zgartirish</button>
+    <div class="addform" id="priceForm" hidden>
+      <p class="tip">Narx 1 kishi uchun, 1 kunga.</p>
+      <label>Lyuks — 1 kunlik narx (so'm)<input id="pr0" type="number" inputmode="numeric" min="0"></label>
+      <label>Pol-lyuks — 1 kunlik narx (so'm)<input id="pr1" type="number" inputmode="numeric" min="0"></label>
+      <label>Oddiy — 1 kunlik narx (so'm)<input id="pr2" type="number" inputmode="numeric" min="0"></label>
+      <button class="big green" id="savePrices" type="button">Saqlash</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="step"><i>4</i>Operatsiya qilindimi?</p>
+    <p class="tip">Qilingan operatsiya yonidagi yashil <b>+</b> tugmasini bosing. Operatsiya bo'lmagan bo'lsa, hech narsa bosmang.</p>
+    <div id="opsList"></div>
+    <button class="big" id="opsOpen" type="button">+ Ro'yxatda yo'q operatsiya qo'shish</button>
+    <div class="addform" id="opsForm" hidden>
+      <label>Operatsiya nomi<input id="opsName" type="text" autocomplete="off"></label>
+      <label>Narxi (so'm)<input id="opsPrice" type="number" inputmode="numeric" min="0"></label>
+      <button class="big green" id="opsSave" type="button">Saqlash</button>
+      <button class="del" id="opsCancel" type="button">Bekor qilish</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="step"><i>5</i>Qaysi dorilar berildi?</p>
+    <p class="tip">Dori nechta berilgan bo'lsa, yashil <b>+</b> tugmasini shuncha marta bosing.</p>
+    <div id="medsList"></div>
+    <button class="big" id="medsOpen" type="button">+ Ro'yxatda yo'q dori qo'shish</button>
+    <div class="addform" id="medsForm" hidden>
+      <label>Dori nomi<input id="medsName" type="text" autocomplete="off"></label>
+      <label>Bitta narxi (so'm)<input id="medsPrice" type="number" inputmode="numeric" min="0"></label>
+      <button class="big green" id="medsSave" type="button">Saqlash</button>
+      <button class="del" id="medsCancel" type="button">Bekor qilish</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <p class="step"><i>✓</i>Natija</p>
+    <div class="rows" id="rows"></div>
+    <div class="totalbox"><div>Jami to'lov</div><b id="total">0 so'm</b></div>
+    <button class="big" id="copyBtn" type="button">Nusxalash (Telegramga yuborish uchun)</button>
+    <div class="msg" id="msg" role="status"></div>
+    <textarea id="fallback" hidden readonly></textarea>
+    <button class="big light" id="newClient" type="button">Yangi mijoz</button>
+  </section>
+</div>
+<button class="bar" id="bar" type="button"><span><small>Jami to'lov</small><b id="barTotal">0 so'm</b></span><span>Natijani ko'rish ↓</span></button>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+" so'm";
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Ro'yxatlar: dorilar va operatsiyalar (narxlari shu kompyuterda saqlanadi)
+function makeList(key,storeKey,start,unit){
+  let items;
+  try{items=JSON.parse(localStorage.getItem(storeKey))}catch(e){}
+  if(!Array.isArray(items)||!items.length) items=start.map(m=>({...m}));
+  items.forEach(m=>m.c=0);
+  const L={key,items,unit,
+    save(){try{localStorage.setItem(storeKey,JSON.stringify(items.map(({n,p})=>({n,p}))))}catch(e){}},
+    used(){return items.filter(m=>m.c>0)},
+    sum(){return items.reduce((s,m)=>s+m.c*m.p,0)},
+    reset(){items.forEach(m=>m.c=0)},
+    draw(){
+      const box=$(key+'List'); box.innerHTML='';
+      items.forEach((m,i)=>{
+        const row=document.createElement('div'); row.className='med'+(m.c?' on':'');
+        row.innerHTML=`<div><div class="name"></div><div class="price">${money(m.p)}</div>
+          <button class="del" type="button">o'chirish</button></div>
+          <div class="counter"><button class="round minus" type="button" aria-label="Kamaytirish">−</button><b>${m.c}</b><button class="round plus" type="button" aria-label="Qo'shish">+</button></div>`;
+        row.querySelector('.name').textContent=m.n;
+        const [del,minus,plus]=row.querySelectorAll('button');
+        del.hidden=m.c>0;
+        del.onclick=()=>{items.splice(i,1);L.save();L.draw();calc()};
+        minus.onclick=()=>{if(m.c>0)m.c--;L.draw();calc()};
+        plus.onclick=()=>{m.c++;L.draw();calc()};
+        box.appendChild(row);
+      });
+    }};
+  $(key+'Open').onclick=()=>{$(key+'Form').hidden=false;$(key+'Open').hidden=true;$(key+'Name').focus()};
+  $(key+'Cancel').onclick=()=>{$(key+'Form').hidden=true;$(key+'Open').hidden=false};
+  $(key+'Save').onclick=()=>{
+    const n=$(key+'Name').value.trim(),p=+$(key+'Price').value||0;
+    if(!n){$(key+'Name').focus();return}
+    items.push({n,p,c:1});L.save();
+    $(key+'Name').value='';$(key+'Price').value='';
+    $(key+'Form').hidden=true;$(key+'Open').hidden=false;L.draw();calc();
+  };
+  return L;
+}
+const meds=makeList('meds','sanatoriy-dori-royxat',
+  [{n:'Vitamin B12',p:3500},{n:'Mildronat',p:9000},{n:'Fizrastvor',p:8000},{n:'Kapelnitsa',p:3000},{n:'Shprits',p:1000},{n:'Omeprazol',p:1500}],'ta');
+const ops=makeList('ops','sanatoriy-operatsiya-royxat',
+  [{n:"Laparoskopik xoletsistektomiya (o't pufagi)",p:6000000},{n:'Laparoskopik appendektomiya',p:4500000},{n:'Laparoskopik churra (grija) operatsiyasi',p:5500000},{n:'Laparoskopik kistani olib tashlash',p:5000000}],'marta');
+
+// Xonalar
+const RKEY='sanatoriy-xona-narx';
+const ROOMS=['Lyuks','Pol-lyuks','Oddiy'];
+let roomPrice=[600000,450000,300000];
+try{const r=JSON.parse(localStorage.getItem(RKEY));if(Array.isArray(r)&&r.length===3)roomPrice=r}catch(e){}
+let room=-1, people=1;
+$('pMinus').onclick=()=>{if(people>1)people--;$('pNum').textContent=people;calc()};
+$('pPlus').onclick=()=>{people++;$('pNum').textContent=people;calc()};
+function drawRooms(){
+  $('rooms').innerHTML='';
+  ROOMS.forEach((n,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='room'+(room===i?' on':'');
+    b.innerHTML=`<span>${n}</span><small>${money(roomPrice[i])}<br>1 kishi / 1 kun</small>`;
+    b.onclick=()=>{room=i;drawRooms();calc()};
+    $('rooms').appendChild(b);
+  });
+}
+$('editPrices').onclick=()=>{roomPrice.forEach((p,i)=>$('pr'+i).value=p);$('priceForm').hidden=false;$('editPrices').hidden=true};
+$('savePrices').onclick=()=>{
+  roomPrice=[0,1,2].map(i=>+$('pr'+i).value||0);
+  try{localStorage.setItem(RKEY,JSON.stringify(roomPrice))}catch(e){}
+  $('priceForm').hidden=true;$('editPrices').hidden=false;drawRooms();calc();
+};
+
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+const dmy=s=>s?s.split('-').reverse().join('.'):'';
+function days(){
+  const a=$('dIn').value,b=$('dOut').value; if(!a||!b) return null;
+  return Math.round((Date.parse(b)-Date.parse(a))/864e5);
+}
+
+function calc(){
+  const d=days(), box=$('daysBox');
+  box.classList.remove('bad');
+  if(d===null) box.textContent='Kelgan kunini tanlang';
+  else if(d<0){box.classList.add('bad');box.textContent="Ketgan kuni kelgan kunidan oldin bo'lib qoldi. Sanani tekshiring."}
+  else box.innerHTML=`<b>${d}</b> kun yotdi`;
+  const dd=d!==null&&d>=0?d:0;
+  const stay=room>=0?dd*roomPrice[room]*people:0;
+  let html=`<div class="row"><span>Mijoz</span><span>${esc($('fio').value.trim()||'—')}</span></div>`;
+  html+=`<div class="row"><span>Yotgan kunlar</span><span>${d!==null&&d>=0?d+' kun':'—'}</span></div>`;
+  html+=room>=0
+    ?`<div class="row sub"><span>Xona: ${ROOMS[room]} (${dd} kun × ${people} kishi × ${money(roomPrice[room])})</span><span>${money(stay)}</span></div>`
+    :`<div class="row sub"><span>Xona tanlanmagan</span><span>0 so'm</span></div>`;
+  const block=(L,title,none)=>{
+    const u=L.used(); u.forEach(m=>{html+=`<div class="row"><span>${esc(m.n)} × ${m.c}</span><span>${money(m.c*m.p)}</span></div>`});
+    html+=u.length?`<div class="row sub"><span>${title}</span><span>${money(L.sum())}</span></div>`:`<div class="row sub"><span>${none}</span><span>0 so'm</span></div>`;
+  };
+  block(ops,'Operatsiyalar','Operatsiya qilinmagan');
+  block(meds,'Dorilar','Dori berilmagan');
+  const sum=stay+ops.sum()+meds.sum();
+  $('rows').innerHTML=html; $('total').textContent=money(sum); $('barTotal').textContent=money(sum);
+  return {d,dd,stay,sum};
+}
+
+function text(){
+  const {d,dd,stay,sum}=calc(), T=[];
+  T.push('Mijoz: '+($('fio').value.trim()||'—'));
+  if($('dIn').value) T.push(`Keldi: ${dmy($('dIn').value)}   Ketdi: ${dmy($('dOut').value)}`);
+  T.push('Yotdi: '+(d!==null&&d>=0?d+' kun':'—'));
+  if(room>=0) T.push(`Xona: ${ROOMS[room]} — ${dd} kun × ${people} kishi × ${money(roomPrice[room])} = ${money(stay)}`);
+  const part=(L,title)=>{
+    const u=L.used(); if(!u.length) return;
+    T.push(''); T.push(title+':');
+    u.forEach((m,i)=>T.push(`${i+1}. ${m.n} — ${m.c} ${L.unit} × ${money(m.p)} = ${money(m.c*m.p)}`));
+    T.push(title+' jami: '+money(L.sum()));
+  };
+  part(ops,'Operatsiyalar');
+  part(meds,'Dorilar');
+  T.push(''); T.push('JAMI: '+money(sum));
+  return T.join('\n');
+}
+
+$('copyBtn').onclick=()=>{
+  const t=text();
+  const ok=()=>{$('msg').textContent="Nusxalandi. Endi Telegramni ochib, \"Вставить\" ni bosing."};
+  const fail=()=>{const f=$('fallback');f.value=t;f.hidden=false;f.select();$('msg').textContent='Pastdagi matnni belgilab nusxalang.'};
+  try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
+};
+$('newClient').onclick=()=>{
+  $('fio').value='';$('dIn').value='';$('dOut').value=today();
+  meds.reset();ops.reset();room=-1;people=1;$('pNum').textContent=1;$('msg').textContent='';$('fallback').hidden=true;
+  drawRooms();meds.draw();ops.draw();calc();window.scrollTo({top:0,behavior:'smooth'});
+};
+['fio','dIn','dOut'].forEach(i=>$(i).addEventListener('input',calc));
+$('bar').onclick=()=>$('result').scrollIntoView({behavior:'smooth',block:'start'});
+
+// Namuna holat
+$('fio').value='Karimov Aziz (namuna)';
+$('dOut').value=today();
+$('dIn').value=new Date(Date.parse(today())-12*864e5).toISOString().slice(0,10);
+meds.items.slice(0,4).forEach((m,i)=>m.c=[10,5,5,5][i]);
+room=1;
+drawRooms();ops.draw();meds.draw();calc();
+</script>
+</body>
+</html>
