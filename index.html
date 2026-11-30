@@ -1466,6 +1466,67 @@
   .fc-form span { background: rgba(255,255,255,0.08); border-radius: 7px; padding: 6px; color: #aaa; font-size: 9px; }
   .fc-form em { text-align: center; background: #ffb020; color: #1d2633; font-weight: 800; border-radius: 7px; padding: 6px; }
 
+  /* ============ DEMO JOYLASHUVI + TEZLIK (telefon uchun) ============ */
+  .demo { grid-template-areas: "copy phone" "cta phone"; row-gap: 0; }
+  .demo-copy { grid-area: copy; align-self: end; }
+  .demo-phone { grid-area: phone; }
+  .demo-cta { grid-area: cta; align-self: start; }
+  .demo-cta .micro { margin-top: 12px; }
+
+  /* Fon chiroqlari: blur filtri o'rniga radial gradient — ancha yengil */
+  .bg-anim .orb { filter: none; opacity: 1; }
+  .bg-anim .o1 { background: radial-gradient(circle, rgba(255, 94, 46, 0.32) 0%, rgba(255, 94, 46, 0) 68%); }
+  .bg-anim .o2 { background: radial-gradient(circle, rgba(255, 138, 76, 0.24) 0%, rgba(255, 138, 76, 0) 68%); }
+  .bg-anim .o3 { background: radial-gradient(circle, rgba(122, 60, 255, 0.16) 0%, rgba(122, 60, 255, 0) 68%); }
+
+  /* "Tirik" nuqta: box-shadow o'rniga transform (qayta chizishsiz) */
+  .live-badge .live-dot, .pill .live-dot { position: relative; animation: none; }
+  .live-badge .live-dot::after, .pill .live-dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green);
+    animation: livePing2 1.8s ease-out infinite;
+  }
+  @keyframes livePing2 { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.6); opacity: 0; } }
+
+  /* Tugma "nafas": box-shadow o'rniga pseudo-element transform */
+  .pulse { animation: none; position: relative; }
+  .pulse::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(255, 94, 46, 0.7);
+    animation: pulseRing 2.6s ease-out infinite; pointer-events: none;
+  }
+  @keyframes pulseRing { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.12, 1.35); opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .demo { grid-template-areas: "copy" "phone" "cta"; row-gap: 22px; }
+    .demo-copy, .demo-cta { text-align: center; }
+    .demo-chips { justify-content: center; }
+    .demo-hint { margin-bottom: 0; }
+    .demo-cta .btn { width: 100%; max-width: 420px; }
+  }
+
+  /* ---- Telefon va planshet: og'ir effektlarni o'chiramiz ---- */
+  @media (max-width: 900px), (hover: none) {
+    .bg-anim .grid, .bg-anim .dot { display: none; }
+    .bg-anim .orb { animation: none; will-change: auto; }
+    .nav, .float-chip, .live-badge { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .nav { background: rgba(10, 10, 12, 0.96); }
+    .float-chip { background: #1b1920; }
+    .hero::before { animation: none !important; }
+    .hero-phone .phone { animation: none; transform: rotate(-2deg); }
+    .chip-a, .chip-b { animation: chipIn 0.6s 0.8s both; }
+    .phone { box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); }
+    .shot img { transition: none; }
+    /* Namuna ichida barmoq sahifani aylantiradi (ichki scroll "qotirmaydi") */
+    .mock { overflow: hidden; touch-action: pan-y; }
+    .pulse::after { animation-duration: 3.2s; }
+  }
+  @media (max-width: 640px) {
+    .demo-phone .phone { width: min(250px, 68vw); }
+    .hero-phone .phone { width: min(230px, 62vw); }
+  }
+
+  .tg-bar { transition: transform 0.3s ease, opacity 0.3s ease; }
+  .tg-bar.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
   /* ============ MOBIL MENYU ============ */
   .mobile-menu {
     display: none;
@@ -1616,11 +1677,6 @@
           <button type="button" data-biz="Ishlab chiqarish" data-kind="ishlab">🏭 Ishlab chiqarish</button>
         </div>
         <p class="demo-hint" id="demoHint" aria-live="polite"></p>
-        <a id="demoCta" href="https://t.me/pila2837?text=Salom!%20Menga%20ham%20shunaqa%20sayt%20kerak" target="_blank" rel="noopener noreferrer" class="btn btn-primary big-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          Menga shunaqa sayt kerak
-        </a>
-        <p class="micro">Bu — taxminiy namuna. Haqiqiy sayt biznesingizga moslab, noldan yasaladi.</p>
       </div>
 
       <div class="demo-phone reveal">
@@ -1628,6 +1684,13 @@
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-screen mock" id="mock" aria-live="polite"></div>
         </div>
+      </div>
+      <div class="demo-cta">
+          <a id="demoCta" href="https://t.me/pila2837?text=Salom!%20Menga%20ham%20shunaqa%20sayt%20kerak" target="_blank" rel="noopener noreferrer" class="btn btn-primary big-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Menga shunaqa sayt kerak
+          </a>
+          <p class="micro">Bu — taxminiy namuna. Haqiqiy sayt biznesingizga moslab, noldan yasaladi.</p>
       </div>
     </div>
   </section>
@@ -1769,6 +1832,6 @@
     Narxini bilish — Telegram
   </a>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

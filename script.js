@@ -510,9 +510,13 @@ if (revealEls.length) {
       // Namunani qisqa "ko'rsatib o'tish": pastga va yana tepaga
       clearTimeout(peekTimer);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Telefonda namuna ichini barmoq bilan aylantirib bo'lmaydi (sahifa qotmasligi uchun),
+        // shuning uchun butun namunani o'zimiz pastgacha ko'rsatib, tepaga qaytaramiz.
+        const touch = window.matchMedia('(hover: none), (max-width: 900px)').matches;
+        const depth = touch ? mock.scrollHeight - mock.clientHeight : mock.scrollHeight * 0.35;
         peekTimer = setTimeout(() => {
-          mock.scrollTo({ top: mock.scrollHeight * 0.35, behavior: 'smooth' });
-          peekTimer = setTimeout(() => mock.scrollTo({ top: 0, behavior: 'smooth' }), 1300);
+          mock.scrollTo({ top: depth, behavior: 'smooth' });
+          peekTimer = setTimeout(() => mock.scrollTo({ top: 0, behavior: 'smooth' }), touch ? 2600 : 1300);
         }, 900);
       }
     }
@@ -559,4 +563,21 @@ if (revealEls.length) {
   }));
 
   render('');
+})();
+
+
+// ===========================================================
+// Pastki Telegram tugmasi: sahifadagi katta tugma ko'ringanda yashirinadi
+// (ikki tugma ustma-ust chiqmasligi uchun)
+// ===========================================================
+(function initTgBar() {
+  const bar = document.querySelector('.tg-bar');
+  const btns = document.querySelectorAll('.big-btn');
+  if (!bar || !btns.length || !('IntersectionObserver' in window)) return;
+  const visible = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    bar.classList.toggle('hide', visible.size > 0);
+  }, { threshold: 0.6 });
+  btns.forEach((b) => io.observe(b));
 })();
