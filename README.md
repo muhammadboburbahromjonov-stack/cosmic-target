@@ -18,12 +18,6 @@ Barcha arizalar Telegram'ga (@pila2837) tayyor xabar bo'lib ochiladi — server 
 Kuzatiladi: `PageView`, Telegram havolasi bosilishi (`Contact`), forma yuborilishi (`Lead`).
 ID bo'sh bo'lsa hech qanday tashqi skript yuklanmaydi.
 
-## Reklama havolasi (soha bo'yicha moslash)
-Havolaga soha qo'shilsa, sarlavha, namuna va Telegram xabari o'sha sohaga moslanadi:
-`https://targetbot.uz/?utm_source=instagram&utm_campaign=klinika`
-Sohalar: `dokon`, `klinika`, `talim`, `salon`, `kafe`, `avto`, `qurilish`, `mehmonxona`, `fitnes`, `uyjoy`, `xizmat`, `ishlab`
-(yoki `?soha=klinika`). Ro'yxat — `script.js` ichidagi `NICHES`.
-
 ## O'zgartirishdan keyin
 - `script.js` / `targetolog.js` o'zgarsa, HTML'dagi `?v=` raqamini oshiring (kesh yangilanadi).
 - Rasmlar `img/` da WebP formatida.

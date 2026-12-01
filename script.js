@@ -234,57 +234,11 @@ if (revealEls.length) {
 
 
 // ===========================================================
-// REKLAMA ↔ SAHIFA MOSLIGI
-// Reklama havolasida soha bo'lsa (masalan ?soha=klinika yoki
-// ?utm_campaign=klinika), sarlavha "Klinikangiz uchun..." bo'lib
-// qotadi, namunada o'sha sohaning sayti ochiq turadi va Telegram
-// xabari ham shu sohaga moslanadi.
-// ===========================================================
-const NICHES = {
-  dokon:      { word: "Do'koningiz",       biz: "Kiyim do'koni",       keys: ["dokon", "do'kon", 'magazin', 'shop', 'kiyim', 'savdo', 'butik'] },
-  klinika:    { word: 'Klinikangiz',       biz: 'Stomatologiya',       keys: ['klinika', 'stomat', 'tish', 'medits', 'shifokor', 'sanator', 'clinic'] },
-  talim:      { word: "O'quv markazingiz", biz: "O'quv markazi",       keys: ['talim', "ta'lim", 'oquv', "o'quv", 'kurs', 'maktab', 'markaz'] },
-  salon:      { word: 'Saloningiz',        biz: "Go'zallik saloni",    keys: ['salon', 'gozallik', "go'zallik", 'beauty', 'barber', 'manikyur'] },
-  kafe:       { word: 'Kafengiz',          biz: 'Kafe',                keys: ['kafe', 'cafe', 'restoran', 'fastfood', 'oshxona'] },
-  avto:       { word: 'Avtosaloningiz',    biz: 'Avtosalon',           keys: ['avto', 'auto', 'moto', 'mashina', 'car'] },
-  qurilish:   { word: 'Biznesingiz',       biz: "Ta'mirlash xizmati",  keys: ['qurilish', 'tamir', "ta'mir", 'remont', 'stroy'] },
-  mehmonxona: { word: 'Mehmonxonangiz',    biz: 'Dam olish maskani',   keys: ['mehmonxona', 'hotel', 'otel', 'dacha', 'turizm'] },
-  fitnes:     { word: 'Sport zalingiz',    biz: 'Sport zal',           keys: ['fitnes', 'fitness', 'sport', 'gym', 'zal'] },
-  uyjoy:      { word: 'Agentligingiz',     biz: 'Uy-joy agentligi',    keys: ['uyjoy', 'uy-joy', 'kvartira', 'rieltor', 'nedvij'] },
-  xizmat:     { word: 'Kompaniyangiz',     biz: 'Yuridik firma',       keys: ['xizmat', 'yurist', 'kompaniya', 'firma', 'service'] },
-  ishlab:     { word: 'Korxonangiz',       biz: 'Ishlab chiqarish',    keys: ['ishlab', 'zavod', 'fabrika', 'optom', 'factory'] }
-};
-const AD_NICHE = (function detectNiche() {
-  try {
-    const q = new URLSearchParams(location.search);
-    const raw = ['soha', 'utm_campaign', 'utm_content', 'utm_term']
-      .map((k) => (q.get(k) || '').toLowerCase()).join(' ');
-    if (!raw.trim()) return null;
-    if (NICHES[raw.trim()]) return raw.trim();
-    for (const k of Object.keys(NICHES)) {
-      if (NICHES[k].keys.some((w) => raw.includes(w))) return k;
-    }
-  } catch (e) { /* URLSearchParams yo'q — oddiy rejim */ }
-  return null;
-})();
-
-// Soha ma'lum bo'lsa — barcha "narxini bilish" tugmalari xabarini moslaymiz
-if (AD_NICHE) {
-  const msg = 'Salom! ' + NICHES[AD_NICHE].biz + ' uchun sayt narxini bilmoqchi edim';
-  document.querySelectorAll('a[href*="t.me/pila2837?text=Salom!%20Sayt%20narxini"]').forEach((a) => {
-    a.href = 'https://t.me/pila2837?text=' + encodeURIComponent(msg);
-  });
-}
-
-
-// ===========================================================
 // HERO — almashinuvchi so'z ("Do'koningiz uchun...")
 // ===========================================================
 (function initRotator() {
   const el = document.getElementById('rotWord');
   if (!el) return;
-  // Reklamadan aniq soha bilan kelgan — so'z o'sha sohada qotadi
-  if (AD_NICHE) { el.textContent = NICHES[AD_NICHE].word; return; }
   const words = ["Do'koningiz", 'Klinikangiz', "O'quv markazingiz", 'Saloningiz', 'Kafengiz', 'Biznesingiz'];
   let i = 0;
   setInterval(() => {
@@ -629,27 +583,7 @@ if (AD_NICHE) {
     showPhone();
   }));
 
-  // Reklamadan soha bilan kelgan bo'lsa — namunada darhol o'sha soha
-  const adChip = AD_NICHE && document.querySelector('.demo-chips button[data-kind="' + AD_NICHE + '"]');
-  if (adChip) {
-    adChip.classList.add('on');
-    input.value = adChip.dataset.biz;
-    render(input.value, AD_NICHE);
-  } else {
-    render('');
-  }
-
-  // Birinchi ekrandagi tez tanlash: namunada shu sohani ochib, unga olib boradi
-  document.querySelectorAll('.quick-row button').forEach((b) => b.addEventListener('click', () => {
-    const chip = document.querySelector('.demo-chips button[data-kind="' + b.dataset.kind + '"]');
-    if (!chip) return;
-    document.querySelectorAll('.quick-row button').forEach((x) => x.classList.toggle('on', x === b));
-    chip.click();
-    if (window.innerWidth > 900) {
-      const demo = document.getElementById('demo');
-      if (demo) demo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }));
+  render('');
 })();
 
 
