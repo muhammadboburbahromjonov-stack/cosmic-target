@@ -1135,11 +1135,10 @@
   /* Ishlar — "ishlayapti" belgisi */
   .shot { position: relative; }
   .live-badge {
-    display: flex; align-items: center; gap: 6px; width: fit-content; margin: 12px auto 0;
-    font-size: 0.8rem; font-weight: 700; color: #7ee2ab; background: var(--green-sf);
-    padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(53, 208, 127, 0.35);
+    position: absolute; top: 10px; left: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 700; color: #fff; background: rgba(10,10,12,0.75); backdrop-filter: blur(6px);
+    padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(53, 208, 127, 0.4);
   }
-  .live-badge + .shot-cap { margin-top: 6px; }
   .live-badge .live-dot, .pill .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: livePing 1.8s infinite; }
   @keyframes livePing { 0% { box-shadow: 0 0 0 0 rgba(53,208,127,0.6); } 100% { box-shadow: 0 0 0 8px rgba(53,208,127,0); } }
   .shot-sub { display: block; text-align: center; font-size: 0.82rem; color: var(--ink-3); margin-top: 3px; }
@@ -1624,7 +1623,7 @@
       <div class="hero-copy">
         <span class="pill"><span class="live-dot" aria-hidden="true"></span> Yangi buyurtmalar qabul qilinmoqda</span>
         <h1>
-          <span class="rotator"><span class="rot-word" id="rotWord">Klinikangiz</span></span>
+          <span class="rotator"><span class="rot-word" id="rotWord">Do'koningiz</span></span>
           uchun <span class="accent">sotadigan sayt</span> yasayman
         </h1>
         <p class="lead">Mijoz narx va mahsulotni saytda o'zi ko'radi va sizga bitta tugma bilan yozadi. "Narxi qancha?" deb kutib o'tirmaydi.</p>
@@ -1724,26 +1723,26 @@
       <p class="shots-hint reveal">Hammasi hozir ishlab turibdi — rasmni bosing va o'zingiz tekshiring</p>
       <div class="shots">
         <a class="shot reveal" href="https://www.buloglibog.uz/" target="_blank" rel="noopener noreferrer" aria-label="Sanatoriya saytini ochish">
-          <img src="img/sanatoriya.webp" alt="Sanatoriya uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
+          <img src="img/sanatoriya.webp" alt="Sanatoriya uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="shot-cap">Sanatoriya <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Bemor xizmatni o'zi tanlab yoziladi</span>
         </a>
         <a class="shot reveal" href="https://tiger-moto-sayt.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Moto salon saytini ochish">
-          <img src="img/moto.webp" alt="Moto salon uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
+          <img src="img/moto.webp" alt="Moto salon uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="shot-cap">Moto salon <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Katalog + bitta bosishda Telegram</span>
         </a>
         <a class="shot reveal" href="https://www.dorisoat.uz/" target="_blank" rel="noopener noreferrer" aria-label="Dorisoat saytini ochish">
-          <img src="img/dorisoat.webp" alt="Dorisoat ilovasi uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
+          <img src="img/dorisoat.webp" alt="Dorisoat ilovasi uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="shot-cap">Dorisoat ilovasi <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Ilovani yuklab olishga undaydi</span>
         </a>
         <a class="shot reveal" href="/targetolog" target="_blank" rel="noopener noreferrer" aria-label="Targetolog saytini ochish">
-          <img src="img/targetolog.webp" alt="Targetolog uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
+          <img src="img/targetolog.webp" alt="Targetolog uchun yasalgan sayt" width="536" height="670" loading="lazy" />
           <span class="shot-cap">Targetolog <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Bepul audit orqali arizalar</span>
         </a>
@@ -1848,6 +1847,6 @@
 
 
   <script src="analytics.js?v=1"></script>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
