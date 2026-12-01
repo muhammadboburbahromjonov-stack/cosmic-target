@@ -13,7 +13,7 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="uz_UZ" />
-<meta property="og:url" content="https://targetbot.uz/" />
+<meta property="og:url" content="https://targetbot.uz/targetolog" />
 <meta property="og:site_name" content="Muhammadbobur Targetolog" />
 <meta property="og:title" content="Muhammadbobur Targetolog — Biznesingizga Mijozlar Oqimi" />
 <meta property="og:description" content="AI va bozor tahlili yordamida biznesingizga sifatli mijozlar." />
@@ -68,7 +68,7 @@
     --line-2:    rgba(255, 255, 255, 0.15);
     --ink:       #ffffff;
     --ink-2:     #a6a6b2;
-    --ink-3:     #6c6c79;
+    --ink-3:     #8e8e9b;
     --orange:    #ff5e2e;
     --orange-lt: #ff8a4c;
     --orange-dk: #ec440f;
@@ -466,7 +466,7 @@
     font-size: 1.05rem;
     margin-bottom: 16px;
   }
-  .step h4 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+  .step h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
   .step p { font-size: 0.9rem; color: var(--ink-2); }
 
   /* ============ WHY ME ============ */
@@ -674,7 +674,7 @@
   .contact .pill {
     background: rgba(255, 94, 46, 0.1);
     border-color: rgba(255, 94, 46, 0.3);
-    color: var(--orange-dk);
+    color: #a83208;
   }
   /* Ishonch belgilari */
   .trust-badges {
@@ -897,8 +897,7 @@
 
   /* Reduced motion bo'lsa — entrance/float o'chadi */
   @media (prefers-reduced-motion: reduce) {
-    .hero-text > *, .hero-visual { opacity: 1 !important; transform: none !important; animation: none !important; }
-    .funnel-card, .hero::before { animation: none !important; }
+    .hero::before { animation: none !important; }
   }
 
   /* ============ MOBIL MENYU ============ */
@@ -950,10 +949,7 @@
     .footer-inner { flex-direction: column; text-align: center; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+
 </style>
 </head>
 <body>
@@ -988,6 +984,8 @@
   </nav>
 
   <!-- ============ HERO ============ -->
+  <main id="main">
+
   <header class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -1109,22 +1107,22 @@
       <div class="process-grid">
         <div class="step reveal">
           <span class="step-num">1</span>
-          <h4>Siz menga yozasiz</h4>
+          <h3>Siz menga yozasiz</h3>
           <p>Pastdagi formani to'ldirasiz yoki Telegram'ga yozasiz. Bu mutlaqo bepul.</p>
         </div>
         <div class="step reveal">
           <span class="step-num">2</span>
-          <h4>Men biznesingizni o'rganaman</h4>
+          <h3>Men biznesingizni o'rganaman</h3>
           <p>Nima sotasiz, mijozlaringiz kim — tushunib olaman va Instagram reklamani tayyorlayman.</p>
         </div>
         <div class="step reveal">
           <span class="step-num">3</span>
-          <h4>Reklama ishga tushadi</h4>
+          <h3>Reklama ishga tushadi</h3>
           <p>Reklama aynan sizdan xarid qilishi mumkin bo'lgan odamlarga ko'rsatiladi. Mijozlar yoza boshlaydi.</p>
         </div>
         <div class="step reveal">
           <span class="step-num">4</span>
-          <h4>Siz natijani ko'rasiz</h4>
+          <h3>Siz natijani ko'rasiz</h3>
           <p>Har hafta aniq hisobot: qancha odam yozdi, qancha xarid qildi. Yoqsa davom etamiz.</p>
         </div>
       </div>
@@ -1221,6 +1219,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ============ FOOTER ============ -->
   <footer>
     <div class="container footer-inner">
@@ -1255,6 +1255,7 @@
     </div>
   </div>
 
-  <script src="targetolog.js"></script>
+  <script src="analytics.js?v=2"></script>
+  <script src="targetolog.js?v=3"></script>
 </body>
 </html>
