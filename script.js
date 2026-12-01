@@ -101,6 +101,7 @@ if (leadForm) {
 
     // Shu bosishning o'zida Telegram'ga o'tamiz — popup bloklanmaydi,
     // Instagram ichidagi brauzerda ham Telegram ilovasi ochiladi.
+    if (window.trackLead) window.trackLead('sayt-form');
     const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(formatTelegramText(leadData));
     showOverlay('Loading');
     window.location.href = tgUrl;
@@ -233,39 +234,39 @@ if (revealEls.length) {
 
 
 // ===========================================================
-// HERO — almashinuvchi so'z ("Do'koningiz uchun...")
+// HERO — sarlavhadagi so'z va telefondagi sayt BIRGA almashadi
+// (masalan: "Klinikangiz uchun..." + telefonda sanatoriya sayti)
 // ===========================================================
-(function initRotator() {
-  const el = document.getElementById('rotWord');
-  if (!el) return;
-  const words = ["Do'koningiz", 'Klinikangiz', "O'quv markazingiz", 'Saloningiz', 'Kafengiz', 'Biznesingiz'];
-  let i = 0;
-  setInterval(() => {
-    el.classList.add('out');
-    setTimeout(() => {
-      i = (i + 1) % words.length;
-      el.textContent = words[i];
-      el.classList.remove('out');
-    }, 350);
-  }, 2400);
-})();
-
-
-// ===========================================================
-// HERO — telefonda saytlar almashinib turadi
-// ===========================================================
-(function initPhoneSlider() {
+(function initHeroCycle() {
+  const word  = document.getElementById('rotWord');
   const shots = document.querySelectorAll('.hero-phone .ps');
   const label = document.getElementById('phoneLabel');
-  if (shots.length < 2) return;
-  const names = ['Sanatoriya', 'Moto salon', 'Dorisoat ilovasi', 'Targetolog'];
+  // Har bir slayd: [sarlavhadagi so'z, telefon ostidagi nom]
+  const slides = [
+    ['Klinikangiz',  'Sanatoriya'],
+    ["Do'koningiz",  'Moto salon'],
+    ['Biznesingiz',  'Dorisoat ilovasi'],
+    ['Xizmatingiz',  'Targetolog']
+  ];
+  if (!word || shots.length < 2) return;
+  const n = Math.min(slides.length, shots.length);
   let i = 0;
+  word.textContent = slides[0][0];
+  if (label) label.textContent = slides[0][1];
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   setInterval(() => {
+    const next = (i + 1) % n;
+    word.classList.add('out');
     shots[i].classList.remove('active');
-    i = (i + 1) % shots.length;
-    shots[i].classList.add('active');
-    if (label) label.textContent = names[i] || '';
-  }, 3000);
+    shots[next].classList.add('active');
+    setTimeout(() => {
+      word.textContent = slides[next][0];
+      if (label) label.textContent = slides[next][1];
+      word.classList.remove('out');
+    }, 350);
+    i = next;
+  }, 3200);
 })();
 
 

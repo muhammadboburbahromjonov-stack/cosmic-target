@@ -1,13 +1,28 @@
-# Muhammadbobur Targetolog
+# MB Web — Muhammadbobur
 
-AI Targetolog landing page — Targeted ads landing page with cosmic black hole theme.
+Do'kon va bizneslar uchun **sotadigan sayt** (3–4 kunda, to'lov oxirida) va **Instagram target reklama** xizmati sayti.
+Domen: https://targetbot.uz
 
-## Stack
-- Pure HTML / CSS / JavaScript (no build step)
-- Static site
+## Sahifalar
+| Yo'l | Fayl | Vazifasi |
+|---|---|---|
+| `/` | `index.html` + `script.js` | Asosiy sahifa: sayt yasash xizmati, interaktiv namuna, portfolio |
+| `/targetolog` | `targetolog.html` + `targetolog.js` | Instagram target reklama xizmati, ariza formasi |
+| `/tools/sanatoriya-hisob` | `tools/sanatoriya-hisob.html` | AI namuna: sanatoriya uchun to'lov hisoblagich (`noindex`) |
+| `404` | `404.html` | Topilmagan sahifa |
 
-## Local
-Open `index.html` in a browser.
+Barcha arizalar Telegram'ga (@pila2837) tayyor xabar bo'lib ochiladi — server kerak emas.
 
-## Deploy
-Vercel: import the repo, no build configuration needed.
+## Analitika (Meta Pixel)
+`analytics.js` ichida `META_PIXEL_ID` ga Pixel ID yozilsa ishga tushadi.
+Kuzatiladi: `PageView`, Telegram havolasi bosilishi (`Contact`), forma yuborilishi (`Lead`).
+ID bo'sh bo'lsa hech qanday tashqi skript yuklanmaydi.
+
+## O'zgartirishdan keyin
+- `script.js` / `targetolog.js` o'zgarsa, HTML'dagi `?v=` raqamini oshiring (kesh yangilanadi).
+- Rasmlar `img/` da WebP formatida.
+- Ijtimoiy tarmoq kartochkasi: `og-image.png` (1200×630).
+
+## Stack va deploy
+Sof HTML / CSS / JavaScript, build yo'q. Vercel: repo'ni import qiling, sozlama kerak emas (`vercel.json`).
+Lokal: `index.html` ni brauzerda oching.

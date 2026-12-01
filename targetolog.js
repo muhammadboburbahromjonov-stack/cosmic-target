@@ -3,34 +3,15 @@
 // ===========================================================
 const TELEGRAM_URL = 'https://t.me/pila2837';
 
-// Forma ma'lumotlari Vercel serverless funksiyaga yuboriladi.
-// api/lead.js serverda ishlaydi — bot token brauzerga chiqmaydi.
-const LEAD_API = '/api/lead';
+// Forma ma'lumotlari Telegram'da tayyor xabar bo'lib ochiladi.
+// (/api/lead serveri yo'q; kechiktirilgan window.open esa Instagram
+//  ichidagi brauzerda bloklanadi — shuning uchun darhol o'tamiz.)
 
-
-// ===========================================================
-// LEAD'NI SERVERGA YUBORISH (/api/lead → Telegram)
-// ===========================================================
-async function sendLead(data) {
-  try {
-    const res = await fetch(LEAD_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const json = await res.json().catch(() => ({ ok: false }));
-    if (res.ok && json.ok) return { ok: true };
-    return { ok: false, reason: json.error || 'server-error' };
-  } catch (err) {
-    // Mahalliy test yoki /api/lead mavjud emas — fallback ishlaydi
-    return { ok: false, reason: err.message };
-  }
-}
 
 // Telegram fallback uchun matn
 function formatTelegramText(d) {
   return [
-    '🔥 Yangi lead — targetbot.uz',
+    'Salom! Reklama bo\'yicha yozyapman (targetbot.uz)',
     '',
     '👤 Ism: ' + (d.name || '—'),
     '📱 Tel: ' + (d.phone || '—'),
@@ -78,7 +59,7 @@ if (leadForm) {
     e.target.value = v;
   });
 
-  leadForm.addEventListener('submit', async (e) => {
+  leadForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
     const name  = document.getElementById('leadName');
@@ -109,34 +90,21 @@ if (leadForm) {
     const budgetEl = leadForm.querySelector('input[name="budget"]:checked');
     const budget = budgetEl ? budgetEl.value : 'Ko\'rsatilmagan';
 
-    showOverlay('Loading');
-
     const leadData = {
-      timestamp: new Date().toISOString(),
       name: name.value.trim(),
       phone: phone.value.trim(),
       business: biz.value.trim(),
       social: social.value.trim(),
       budget: budget,
-      note: note.value.trim(),
-      source: 'targetbot.uz'
+      note: note.value.trim()
     };
 
-    const result = await sendLead(leadData);
-
-    if (result.ok) {
-      showOverlay('Success');
-      leadForm.reset();
-      setTimeout(hideOverlay, 3500);
-    } else {
-      // API ishlamadi — Telegram'ga to'g'ridan fallback
-      hideOverlay();
-      const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(formatTelegramText(leadData));
-      window.open(tgUrl, '_blank', 'noopener,noreferrer');
-      setTimeout(() => showOverlay('Success'), 300);
-      leadForm.reset();
-      setTimeout(hideOverlay, 4500);
-    }
+    if (window.trackLead) window.trackLead('targetolog-form');
+    const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(formatTelegramText(leadData));
+    showOverlay('Loading');
+    window.location.href = tgUrl;
+    setTimeout(() => showOverlay('Success'), 1200);
+    setTimeout(() => { hideOverlay(); leadForm.reset(); }, 6000);
   });
 
   // Yozayotganda xatoni olib tashlash

@@ -20,6 +20,7 @@
 <meta property="og:image" content="https://targetbot.uz/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MB Web — biznesingizga sotadigan sayt 3–4 kunda" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Sotadigan sayt + Instagram reklama" />
 <meta name="twitter:description" content="Sayt 3–4 kunda, to'lov oxirida. Instagram target reklama ham." />
@@ -52,6 +53,14 @@
     "contactType": "customer service",
     "availableLanguage": ["uz", "ru"],
     "url": "https://t.me/pila2837"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Xizmatlar",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sotadigan sayt yasash", "description": "Biznes uchun sayt 3–4 kunda, to'lov sayt tayyor bo'lganda." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instagram target reklama", "url": "https://targetbot.uz/targetolog" } }
+    ]
   }
 }
 </script>
@@ -68,7 +77,7 @@
     --line-2:    rgba(255, 255, 255, 0.15);
     --ink:       #ffffff;
     --ink-2:     #a6a6b2;
-    --ink-3:     #6c6c79;
+    --ink-3:     #8e8e9b;
     --orange:    #ff5e2e;
     --orange-lt: #ff8a4c;
     --orange-dk: #ec440f;
@@ -1126,10 +1135,11 @@
   /* Ishlar — "ishlayapti" belgisi */
   .shot { position: relative; }
   .live-badge {
-    position: absolute; top: 10px; left: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.72rem; font-weight: 700; color: #fff; background: rgba(10,10,12,0.75); backdrop-filter: blur(6px);
-    padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(53, 208, 127, 0.4);
+    display: flex; align-items: center; gap: 6px; width: fit-content; margin: 12px auto 0;
+    font-size: 0.8rem; font-weight: 700; color: #7ee2ab; background: var(--green-sf);
+    padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(53, 208, 127, 0.35);
   }
+  .live-badge + .shot-cap { margin-top: 6px; }
   .live-badge .live-dot, .pill .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: livePing 1.8s infinite; }
   @keyframes livePing { 0% { box-shadow: 0 0 0 0 rgba(53,208,127,0.6); } 100% { box-shadow: 0 0 0 8px rgba(53,208,127,0); } }
   .shot-sub { display: block; text-align: center; font-size: 0.82rem; color: var(--ink-3); margin-top: 3px; }
@@ -1151,7 +1161,7 @@
   .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .s3 { padding: 26px 22px; border-radius: 18px; background: rgba(23,21,27,0.8); border: 1px solid var(--line); }
   .s3-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--orange-gr); color: #fff; font-weight: 900; margin-bottom: 14px; }
-  .s3 h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+  .s3 h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
   .s3 p { font-size: 0.92rem; color: var(--ink-2); }
 
   /* Men haqimda */
@@ -1599,12 +1609,14 @@
   <nav class="nav" id="nav" aria-label="Asosiy navigatsiya">
     <div class="container nav-inner">
       <a href="#top" class="logo" aria-label="MB Web — bosh sahifa">
-        <img class="logo-img" src="img/logo.png" alt="" width="40" height="40" />
+        <img class="logo-img" src="img/logo.webp" alt="" width="40" height="40" />
         <span>Muhammadbobur <span class="sub">Web</span></span>
       </a>
       <a href="https://t.me/pila2837" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-tg">Telegram</a>
     </div>
   </nav>
+
+  <main id="main">
 
   <!-- ============ HERO ============ -->
   <header class="hero">
@@ -1612,7 +1624,7 @@
       <div class="hero-copy">
         <span class="pill"><span class="live-dot" aria-hidden="true"></span> Yangi buyurtmalar qabul qilinmoqda</span>
         <h1>
-          <span class="rotator" aria-live="polite"><span class="rot-word" id="rotWord">Do'koningiz</span></span>
+          <span class="rotator"><span class="rot-word" id="rotWord">Klinikangiz</span></span>
           uchun <span class="accent">sotadigan sayt</span> yasayman
         </h1>
         <p class="lead">Mijoz narx va mahsulotni saytda o'zi ko'radi va sizga bitta tugma bilan yozadi. "Narxi qancha?" deb kutib o'tirmaydi.</p>
@@ -1632,10 +1644,10 @@
         <div class="phone">
           <div class="phone-notch" aria-hidden="true"></div>
           <div class="phone-screen">
-            <img class="ps active" src="img/phone-sanatoriya.jpg" alt="Sanatoriya sayti" width="410" height="800" />
-            <img class="ps" src="img/phone-moto.jpg" alt="Moto salon sayti" width="410" height="800" loading="lazy" />
-            <img class="ps" src="img/phone-dorisoat.jpg" alt="Dorisoat sayti" width="410" height="800" loading="lazy" />
-            <img class="ps" src="img/phone-targetolog.jpg" alt="Targetolog sayti" width="410" height="800" loading="lazy" />
+            <img class="ps active" src="img/phone-sanatoriya.webp" alt="Sanatoriya sayti" width="410" height="800" />
+            <img class="ps" src="img/phone-moto.webp" alt="Moto salon sayti" width="410" height="800" loading="lazy" />
+            <img class="ps" src="img/phone-dorisoat.webp" alt="Dorisoat sayti" width="410" height="800" loading="lazy" />
+            <img class="ps" src="img/phone-targetolog.webp" alt="Targetolog sayti" width="410" height="800" loading="lazy" />
           </div>
         </div>
         <div class="float-chip chip-a" aria-hidden="true">
@@ -1682,7 +1694,7 @@
       <div class="demo-phone reveal">
         <div class="phone">
           <div class="phone-notch" aria-hidden="true"></div>
-          <div class="phone-screen mock" id="mock" aria-live="polite"></div>
+          <div class="phone-screen mock" id="mock" aria-hidden="true"></div>
         </div>
       </div>
       <div class="demo-cta">
@@ -1712,26 +1724,26 @@
       <p class="shots-hint reveal">Hammasi hozir ishlab turibdi — rasmni bosing va o'zingiz tekshiring</p>
       <div class="shots">
         <a class="shot reveal" href="https://www.buloglibog.uz/" target="_blank" rel="noopener noreferrer" aria-label="Sanatoriya saytini ochish">
-          <span class="live-badge"><span class="live-dot"></span>Ishlayapti</span>
-          <img src="img/sanatoriya.jpg" alt="Sanatoriya uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <img src="img/sanatoriya.webp" alt="Sanatoriya uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
           <span class="shot-cap">Sanatoriya <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Bemor xizmatni o'zi tanlab yoziladi</span>
         </a>
         <a class="shot reveal" href="https://tiger-moto-sayt.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Moto salon saytini ochish">
-          <span class="live-badge"><span class="live-dot"></span>Ishlayapti</span>
-          <img src="img/moto.jpg" alt="Moto salon uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <img src="img/moto.webp" alt="Moto salon uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
           <span class="shot-cap">Moto salon <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Katalog + bitta bosishda Telegram</span>
         </a>
         <a class="shot reveal" href="https://www.dorisoat.uz/" target="_blank" rel="noopener noreferrer" aria-label="Dorisoat saytini ochish">
-          <span class="live-badge"><span class="live-dot"></span>Ishlayapti</span>
-          <img src="img/dorisoat.jpg" alt="Dorisoat ilovasi uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <img src="img/dorisoat.webp" alt="Dorisoat ilovasi uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
           <span class="shot-cap">Dorisoat ilovasi <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Ilovani yuklab olishga undaydi</span>
         </a>
         <a class="shot reveal" href="/targetolog" target="_blank" rel="noopener noreferrer" aria-label="Targetolog saytini ochish">
-          <span class="live-badge"><span class="live-dot"></span>Ishlayapti</span>
-          <img src="img/targetolog.jpg" alt="Targetolog uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <img src="img/targetolog.webp" alt="Targetolog uchun yasalgan sayt" width="536" height="670" loading="lazy" />
+          <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
           <span class="shot-cap">Targetolog <span class="shot-go" aria-hidden="true">↗</span></span>
           <span class="shot-sub">Bepul audit orqali arizalar</span>
         </a>
@@ -1761,17 +1773,17 @@
       <div class="steps3">
         <div class="s3 reveal">
           <span class="s3-num">1</span>
-          <h4>Telegram'da yozasiz</h4>
+          <h3>Telegram'da yozasiz</h3>
           <p>Biznesingiz va Instagram sahifangizni yuborasiz. Narx va muddatni aytaman.</p>
         </div>
         <div class="s3 reveal">
           <span class="s3-num">2</span>
-          <h4>3–4 kunda sayt tayyor</h4>
+          <h3>3–4 kunda sayt tayyor</h3>
           <p>Ko'rib chiqasiz. Yoqmagan joyini aytasiz — o'zgartiraman.</p>
         </div>
         <div class="s3 reveal">
           <span class="s3-num">3</span>
-          <h4>Yoqsa — to'laysiz</h4>
+          <h3>Yoqsa — to'laysiz</h3>
           <p>Domen va hostingni o'zim ulayman. Sayt ishga tushadi, 1 oy yordam — sovg'a.</p>
         </div>
       </div>
@@ -1782,7 +1794,7 @@
   <section class="about-wrap">
     <div class="container">
       <div class="about reveal">
-        <img class="about-logo" src="img/logo.png" alt="MB Web logotipi" width="120" height="120" loading="lazy" />
+        <img class="about-logo" src="img/logo.webp" alt="MB Web logotipi" width="120" height="120" loading="lazy" />
         <div>
           <h3>Men — Muhammadbobur</h3>
           <p class="about-role">Dasturchi · targetolog · AI mutaxassis</p>
@@ -1818,6 +1830,14 @@
     </div>
   </section>
 
+  <!-- ============ MOBIL: doim ko'rinadigan Telegram tugmasi ============ -->
+  <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="tg-bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    Narxini bilish — Telegram
+  </a>
+
+  </main>
+
   <!-- ============ FOOTER ============ -->
   <footer>
     <div class="container footer-inner">
@@ -1826,12 +1846,8 @@
     </div>
   </footer>
 
-  <!-- ============ MOBIL: doim ko'rinadigan Telegram tugmasi ============ -->
-  <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="tg-bar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-    Narxini bilish — Telegram
-  </a>
 
-  <script src="script.js?v=3"></script>
+  <script src="analytics.js?v=1"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
