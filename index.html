@@ -1611,6 +1611,16 @@
     .demo-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
 
+  /* Telefonda soha tugmalari: 4 ustun × 3 qator, ixcham */
+  @media (max-width: 640px) {
+    .demo-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 18px; }
+    .demo-chips button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 8px 2px; border-radius: 12px; font-size: 0.74rem; line-height: 1.15; text-align: center; min-height: 56px;
+    }
+    .demo-chips .ce { font-size: 1.25rem; line-height: 1; }
+  }
+
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
      =========================================================== */
@@ -1748,18 +1758,18 @@
         <label class="demo-label" for="demoBiz">Biznesingiz nima?</label>
         <input id="demoBiz" class="demo-input" type="text" placeholder="Masalan: kiyim do'koni, stomatologiya..." autocomplete="off" maxlength="40" />
         <div class="demo-chips" role="group" aria-label="Tayyor misollar">
-          <button type="button" data-biz="Kiyim do'koni" data-kind="dokon">👗 Do'kon</button>
-          <button type="button" data-biz="Stomatologiya" data-kind="klinika">🦷 Klinika</button>
-          <button type="button" data-biz="O'quv markazi" data-kind="talim">📚 O'quv markazi</button>
-          <button type="button" data-biz="Go'zallik saloni" data-kind="salon">💅 Salon</button>
-          <button type="button" data-biz="Kafe" data-kind="kafe">🍔 Kafe</button>
-          <button type="button" data-biz="Avtosalon" data-kind="avto">🚗 Avto</button>
-          <button type="button" data-biz="Ta'mirlash xizmati" data-kind="qurilish">🏗 Ta'mir</button>
-          <button type="button" data-biz="Dam olish maskani" data-kind="mehmonxona">🏨 Mehmonxona</button>
-          <button type="button" data-biz="Sport zal" data-kind="fitnes">🏋️ Fitnes</button>
-          <button type="button" data-biz="Uy-joy agentligi" data-kind="uyjoy">🏢 Uy-joy</button>
-          <button type="button" data-biz="Yuridik firma" data-kind="xizmat">⚖️ Xizmat</button>
-          <button type="button" data-biz="Ishlab chiqarish" data-kind="ishlab">🏭 Ishlab chiqarish</button>
+          <button type="button" data-biz="Kiyim do'koni" data-kind="dokon"><span class="ce" aria-hidden="true">👗</span> Do'kon</button>
+          <button type="button" data-biz="Stomatologiya" data-kind="klinika"><span class="ce" aria-hidden="true">🦷</span> Klinika</button>
+          <button type="button" data-biz="O'quv markazi" data-kind="talim"><span class="ce" aria-hidden="true">📚</span> O'quv markazi</button>
+          <button type="button" data-biz="Go'zallik saloni" data-kind="salon"><span class="ce" aria-hidden="true">💅</span> Salon</button>
+          <button type="button" data-biz="Kafe" data-kind="kafe"><span class="ce" aria-hidden="true">🍔</span> Kafe</button>
+          <button type="button" data-biz="Avtosalon" data-kind="avto"><span class="ce" aria-hidden="true">🚗</span> Avto</button>
+          <button type="button" data-biz="Ta'mirlash xizmati" data-kind="qurilish"><span class="ce" aria-hidden="true">🏗</span> Ta'mir</button>
+          <button type="button" data-biz="Dam olish maskani" data-kind="mehmonxona"><span class="ce" aria-hidden="true">🏨</span> Mehmonxona</button>
+          <button type="button" data-biz="Sport zal" data-kind="fitnes"><span class="ce" aria-hidden="true">🏋️</span> Fitnes</button>
+          <button type="button" data-biz="Uy-joy agentligi" data-kind="uyjoy"><span class="ce" aria-hidden="true">🏢</span> Uy-joy</button>
+          <button type="button" data-biz="Yuridik firma" data-kind="xizmat"><span class="ce" aria-hidden="true">⚖️</span> Xizmat</button>
+          <button type="button" data-biz="Ishlab chiqarish" data-kind="ishlab" aria-label="Ishlab chiqarish"><span class="ce" aria-hidden="true">🏭</span> Ishlab ch.</button>
         </div>
         <p class="demo-hint" id="demoHint" aria-live="polite"></p>
       </div>
