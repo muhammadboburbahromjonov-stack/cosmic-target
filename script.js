@@ -241,7 +241,6 @@ if (revealEls.length) {
   if (!el) return;
   const words = ["Do'koningiz", 'Klinikangiz', "O'quv markazingiz", 'Saloningiz', 'Kafengiz', 'Biznesingiz'];
   let i = 0;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(() => {
     el.classList.add('out');
     setTimeout(() => {

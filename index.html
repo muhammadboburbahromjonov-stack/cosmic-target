@@ -906,8 +906,7 @@
 
   /* Reduced motion bo'lsa — entrance/float o'chadi */
   @media (prefers-reduced-motion: reduce) {
-    .hero-text > *, .hero-visual { opacity: 1 !important; transform: none !important; animation: none !important; }
-    .funnel-card, .hero::before { animation: none !important; }
+    .hero::before { animation: none !important; }
   }
 
   /* ============ XIZMATLAR (2 karta) ============ */
@@ -1191,10 +1190,6 @@
     .chip-a { left: -2%; } .chip-b { right: -2%; }
     .guarantee, .about { flex-direction: column; text-align: center; padding: 26px 20px; }
     .demo-wrap { padding: 40px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-phone .phone, .float-chip, .pulse, .live-dot { animation: none !important; }
-    .float-chip { opacity: 1; }
   }
 
   .about-role { color: var(--orange-lt) !important; font-weight: 700; margin: -4px 0 8px; }
@@ -1586,10 +1581,9 @@
     .footer-inner { flex-direction: column; text-align: center; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
+  /* "Harakatni kamaytirish" yoqilgan telefonlarda ham yumshoq animatsiyalar ishlaydi
+     (ko'p Android telefonlar quvvat tejashda buni o'zi yoqadi).
+     Faqat katta fon harakatlari to'xtatiladi — pastdagi qoidalarga qarang. */
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
      =========================================================== */
@@ -1640,7 +1634,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-phone .phone, .chip-a, .chip-b, .bg-anim .orb { animation: none !important; }
+    .bg-anim .orb { animation: none !important; }
   }
 </style>
 </head>
@@ -1899,6 +1893,6 @@
 
 
   <script src="analytics.js?v=1"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
