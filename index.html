@@ -1621,6 +1621,22 @@
     .demo-chips .ce { font-size: 1.25rem; line-height: 1; }
   }
 
+  /* Birinchi ekranda: biznesni tanlash — darhol o'z saytini ko'radi */
+  .quick { margin-top: 16px; }
+  .quick-q { display: block; font-weight: 800; font-size: 0.95rem; color: var(--ink); margin-bottom: 8px; }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quick-row button, .quick-row a {
+    font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border-radius: 12px; background: var(--orange-sf); color: var(--ink);
+    border: 1px solid rgba(255, 94, 46, 0.4); transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .quick-row button:hover, .quick-row a:hover, .quick-row .on { border-color: var(--orange); background: rgba(255, 94, 46, 0.22); }
+  @media (max-width: 900px) {
+    .quick-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .quick-row button, .quick-row a { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 2px; font-size: 0.74rem; min-height: 56px; }
+    .quick-row .ce { font-size: 1.25rem; line-height: 1; }
+  }
+
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
      =========================================================== */
@@ -1719,7 +1735,16 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           Narxini bilish — Telegram
         </a>
-        <a href="#demo" class="see-demo" data-track="see-demo">👀 Saytingiz qanday bo'lishini ko'ring <span aria-hidden="true">↓</span></a>
+        <div class="quick" role="group" aria-label="Biznesingizni tanlang — saytingiz namunasi chiqadi">
+          <span class="quick-q">👀 Biznesingiz? Saytingizni hozir ko'ring:</span>
+          <div class="quick-row">
+            <button type="button" data-kind="dokon"><span class="ce" aria-hidden="true">👗</span>Do'kon</button>
+            <button type="button" data-kind="klinika"><span class="ce" aria-hidden="true">🦷</span>Klinika</button>
+            <button type="button" data-kind="salon"><span class="ce" aria-hidden="true">💅</span>Salon</button>
+            <button type="button" data-kind="kafe"><span class="ce" aria-hidden="true">🍔</span>Kafe</button>
+            <a href="#demo" data-track="see-demo"><span class="ce" aria-hidden="true">➕</span>Boshqa</a>
+          </div>
+        </div>
         <p class="micro">Yozish bepul · Hech qanday majburiyat yo'q</p>
       </div>
 
@@ -1904,6 +1929,6 @@
 
 
   <script src="analytics.js?v=2"></script>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
