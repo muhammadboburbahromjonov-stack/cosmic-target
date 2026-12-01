@@ -1621,34 +1621,6 @@
     .demo-chips .ce { font-size: 1.25rem; line-height: 1; }
   }
 
-  /* ============ KIRISHDAGI UCHQUNLI PORTLASH (0.8 s, matnni to'smaydi) ============ */
-  .burst { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 90; pointer-events: none; }
-  .burst i { position: absolute; left: 0; top: 0; display: block; border-radius: 50%; will-change: transform, opacity; }
-  .burst .ring {
-    width: 120px; height: 120px; margin: -60px 0 0 -60px;
-    border: 3px solid rgba(255, 138, 76, 0.9); box-shadow: 0 0 24px rgba(255, 94, 46, 0.55);
-    animation: burstRing 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-  }
-  .burst .flash {
-    width: 340px; height: 340px; margin: -170px 0 0 -170px;
-    background: radial-gradient(circle, rgba(255, 200, 150, 0.8) 0%, rgba(255, 94, 46, 0.3) 38%, rgba(255, 94, 46, 0) 70%);
-    animation: burstFlash 0.55s ease-out forwards;
-  }
-  .burst .sp {
-    width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
-    background: var(--c); box-shadow: 0 0 10px var(--c);
-    animation: burstSpark var(--t) cubic-bezier(0.12, 0.8, 0.3, 1) forwards;
-  }
-  @keyframes burstRing  { from { transform: scale(0.1); opacity: 1; } to { transform: scale(6); opacity: 0; } }
-  @keyframes burstFlash { from { transform: scale(0.3); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
-  @keyframes burstSpark {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-    70%  { opacity: 1; }
-    100% { transform: translate3d(var(--dx), var(--dy), 0) scale(0.2); opacity: 0; }
-  }
-  .hero-copy h1.pop { animation: h1Pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-  @keyframes h1Pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.02); } 100% { transform: none; } }
-
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
      =========================================================== */
@@ -1932,6 +1904,6 @@
 
 
   <script src="analytics.js?v=2"></script>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
