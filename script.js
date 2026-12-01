@@ -241,13 +241,18 @@ if (revealEls.length) {
   if (!el) return;
   const words = ["Do'koningiz", 'Klinikangiz', "O'quv markazingiz", 'Saloningiz', 'Kafengiz', 'Biznesingiz'];
   let i = 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(() => {
     el.classList.add('out');
     setTimeout(() => {
       i = (i + 1) % words.length;
       el.textContent = words[i];
+      // yangi so'z pastdan kiradi (eski so'z tepaga chiqib ketgan)
       el.classList.remove('out');
-    }, 350);
+      el.classList.add('enter');
+      void el.offsetWidth;
+      requestAnimationFrame(() => el.classList.remove('enter'));
+    }, 420);
   }, 2400);
 })();
 
@@ -497,6 +502,14 @@ if (revealEls.length) {
   function titleCase(s) { s = s.trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
   let lastKey = null, lastName = null, peekTimer;
+  // Foydalanuvchi namunani o'zi aylantirsa — avtomatik ko'rsatishni to'xtatamiz
+  function stopPeek() {
+    clearTimeout(peekTimer);
+    const inner = mock.firstElementChild;
+    if (inner && inner.style.transform) { inner.style.transition = 'none'; inner.style.transform = ''; }
+  }
+  mock.addEventListener('wheel', stopPeek, { passive: true });
+  mock.addEventListener('pointerdown', stopPeek, { passive: true });
   function render(text, forceKey) {
     const found = forceKey || pick(text);
     const key = found || (text.trim() ? 'xizmat' : 'dokon');
@@ -508,16 +521,24 @@ if (revealEls.length) {
     if (changedLayout) {
       mock.classList.remove('swap'); void mock.offsetWidth; mock.classList.add('swap');
       mock.scrollTop = 0;
-      // Namunani qisqa "ko'rsatib o'tish": pastga va yana tepaga
+      // Namunani qisqa "ko'rsatib o'tish": pastga va yana tepaga.
+      // scrollTo o'rniga transform — GPU'da silliq, asosiy oqimni band qilmaydi.
       clearTimeout(peekTimer);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // Telefonda namuna ichini barmoq bilan aylantirib bo'lmaydi (sahifa qotmasligi uchun),
-        // shuning uchun butun namunani o'zimiz pastgacha ko'rsatib, tepaga qaytaramiz.
         const touch = window.matchMedia('(hover: none), (max-width: 900px)').matches;
-        const depth = touch ? mock.scrollHeight - mock.clientHeight : mock.scrollHeight * 0.35;
+        const inner = mock.firstElementChild;
         peekTimer = setTimeout(() => {
-          mock.scrollTo({ top: depth, behavior: 'smooth' });
-          peekTimer = setTimeout(() => mock.scrollTo({ top: 0, behavior: 'smooth' }), touch ? 2600 : 1300);
+          if (!inner) return;
+          const full = Math.max(mock.scrollHeight, inner.scrollHeight);
+          const room = full - mock.clientHeight; // haqiqatan yashirin qolgan qism
+          const depth = Math.max(0, Math.round(touch ? room : Math.min(room, full * 0.35)));
+          if (!depth) return;
+          const dur = Math.min(2400, 900 + depth * 1.6);
+          inner.style.transition = 'transform ' + dur + 'ms cubic-bezier(0.45, 0, 0.2, 1)';
+          inner.style.transform = 'translate3d(0,' + (-depth) + 'px,0)';
+          peekTimer = setTimeout(() => {
+            inner.style.transform = 'translate3d(0,0,0)';
+          }, dur + (touch ? 1400 : 700));
         }, 900);
       }
     }

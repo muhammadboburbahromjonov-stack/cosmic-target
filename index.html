@@ -1590,6 +1590,58 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     .reveal { opacity: 1; transform: none; }
   }
+  /* ===========================================================
+     SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
+     =========================================================== */
+  :root { --smooth: cubic-bezier(0.22, 1, 0.36, 1); --swing: cubic-bezier(0.45, 0, 0.2, 1); }
+
+  /* Fon: alohida GPU qatlami, sahifaning qolgan qismini qayta chizmaydi */
+  .bg-anim { contain: strict; transform: translateZ(0); }
+  .bg-anim .grid, .bg-anim .dot, .bg-anim .orb { will-change: transform; backface-visibility: hidden; }
+
+  /* Orqa fon har kadr o'zgargani uchun backdrop blur juda qimmat — o'rniga deyarli shaffof emas fon */
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10, 10, 12, 0.94); }
+  .float-chip, .live-badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .float-chip { background: rgba(27, 25, 32, 0.97); }
+  .live-badge { background: rgba(10, 10, 12, 0.86); }
+
+  /* Sarlavhadagi so'z: tepaga chiqib ketadi, yangisi pastdan kiradi */
+  .rot-word { transition: opacity 0.45s var(--smooth), transform 0.55s var(--smooth); will-change: transform, opacity; }
+  .rot-word.out { opacity: 0; transform: translate3d(0, -0.45em, 0); }
+  .rot-word.enter { opacity: 0; transform: translate3d(0, 0.45em, 0); transition: none; }
+
+  /* Telefondagi saytlar: yumshoq almashuv */
+  .ps { transition: opacity 0.9s var(--smooth), transform 1.4s var(--smooth); will-change: opacity, transform; backface-visibility: hidden; }
+
+  /* Suzuvchi elementlar: alohida qatlam, uzunroq va yumshoqroq tsikl */
+  .hero-phone .phone, .float-chip { will-change: transform; backface-visibility: hidden; }
+  .hero-phone .phone { animation: phoneFloat 7s var(--swing) infinite; }
+  @keyframes phoneFloat { 0%,100% { transform: translate3d(0, 0, 0) rotate(-2deg); } 50% { transform: translate3d(0, -12px, 0) rotate(-1deg); } }
+  @keyframes chipFloat { 0%,100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -7px, 0); } }
+  .chip-a { animation: chipIn 0.8s 0.8s var(--smooth) both, chipFloat 6s 1.6s var(--swing) infinite; }
+  .chip-b { animation: chipIn 0.8s 1.4s var(--smooth) both, chipFloat 6.5s 2.2s var(--swing) infinite; }
+
+  /* Scroll'da paydo bo'lish: kichikroq siljish, scale'siz — yengil va silliq */
+  .reveal { transform: translate3d(0, 24px, 0); transition: opacity 0.7s var(--smooth), transform 0.8s var(--smooth); }
+  .reveal.visible { transform: none; }
+
+  /* Namuna telefoni: ichidagi o'zgarish butun sahifani qayta hisoblatmaydi */
+  .mock { contain: layout paint; }
+  .mock > .mk { will-change: transform; }
+
+  /* Telefon va planshet: yengil (GPU) harakatlarni qaytaramiz, og'irlari o'chiq qoladi */
+  @media (max-width: 900px), (hover: none) {
+    .hero-phone .phone { animation: phoneFloat 7s var(--swing) infinite; }
+    .chip-a { animation: chipIn 0.8s 0.8s var(--smooth) both, chipFloat 6s 1.6s var(--swing) infinite; }
+    .chip-b { animation: chipIn 0.8s 1.4s var(--smooth) both, chipFloat 6.5s 2.2s var(--swing) infinite; }
+    .bg-anim .o1 { animation: orb1 24s ease-in-out infinite alternate; }
+    .bg-anim .o2 { animation: orb2 28s ease-in-out infinite alternate; }
+    .bg-anim .orb { will-change: transform; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-phone .phone, .chip-a, .chip-b, .bg-anim .orb { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1847,6 +1899,6 @@
 
 
   <script src="analytics.js?v=1"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
