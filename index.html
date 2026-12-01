@@ -1584,21 +1584,9 @@
   /* "Harakatni kamaytirish" yoqilgan telefonlarda ham yumshoq animatsiyalar ishlaydi
      (ko'p Android telefonlar quvvat tejashda buni o'zi yoqadi).
      Faqat katta fon harakatlari to'xtatiladi — pastdagi qoidalarga qarang. */
-  /* ============ SAVOL-JAVOB ============ */
-  .faq-wrap { padding: 50px 0 10px; }
-  .faq { max-width: 760px; background: transparent; }
-  .faq-item { padding: 0; border: 1px solid var(--line); border-radius: 16px; background: rgba(23,21,27,0.8); margin-bottom: 10px; transition: border-color 0.3s var(--ease); }
-  .faq-item[open] { border-color: rgba(255, 94, 46, 0.35); }
-  .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; font-weight: 800; font-size: 1.02rem; color: var(--ink); -webkit-tap-highlight-color: transparent; }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 16px; }
-  .faq-ic { position: relative; flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--orange-sf); }
-  .faq-ic::before, .faq-ic::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; border-radius: 2px; background: var(--orange); transition: transform 0.35s var(--ease); }
-  .faq-ic::after { transform: rotate(90deg); }
-  .faq-item[open] .faq-ic::after { transform: rotate(0deg); }
-  .faq-item p { padding: 0 20px 18px; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
-  .faq-more { text-align: center; margin-top: 18px; color: var(--ink-2); }
-  .faq-more a { color: var(--orange-lt); font-weight: 700; }
+  /* Harakatga chaqiruv qatori (bo'limlar ostida) */
+  .act { display: flex; justify-content: center; margin-top: 28px; }
+  @media (max-width: 640px) { .act .btn { width: 100%; } }
 
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
@@ -1688,7 +1676,7 @@
           <span class="rotator"><span class="rot-word" id="rotWord">Do'koningiz</span></span>
           uchun <span class="accent">sotadigan sayt</span> yasayman
         </h1>
-        <p class="lead">Mijoz narx va mahsulotni saytda o'zi ko'radi va sizga bitta tugma bilan yozadi. "Narxi qancha?" deb kutib o'tirmaydi.</p>
+        <p class="lead">Mijoz narxni saytda ko'radi va sizga darhol yozadi.</p>
         <ul class="offer">
           <li>3–4 kunda tayyor</li>
           <li>Oldindan <b>0 so'm</b> — to'lov sayt tayyor bo'lganda</li>
@@ -1732,7 +1720,7 @@
       <div class="demo-copy reveal">
         <span class="pill">Sinab ko'ring</span>
         <h2>Saytingiz qanday bo'lishini <span class="accent">hoziroq ko'ring</span></h2>
-        <p>Biznesingizni yozing yoki tanlang — telefonda <b>sohangizga mos</b> sayt namunasi chiqadi. Har bir soha — o'z dizayni.</p>
+        <p>Sohangizni tanlang — namunasi darhol chiqadi.</p>
         <label class="demo-label" for="demoBiz">Biznesingiz nima?</label>
         <input id="demoBiz" class="demo-input" type="text" placeholder="Masalan: kiyim do'koni, stomatologiya..." autocomplete="off" maxlength="40" />
         <div class="demo-chips" role="group" aria-label="Tayyor misollar">
@@ -1763,26 +1751,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             Menga shunaqa sayt kerak
           </a>
-          <p class="micro">Bu — taxminiy namuna. Haqiqiy sayt biznesingizga moslab, noldan yasaladi.</p>
+          
       </div>
     </div>
   </section>
-
-  <!-- ============ FAKTLAR ============ -->
-  <div class="facts">
-    <div class="container facts-grid">
-      <div class="fact reveal"><b>4 ta</b><span>sayt ishlab turibdi</span></div>
-      <div class="fact reveal"><b>3–4 kun</b><span>sayt tayyor bo'ladi</span></div>
-      <div class="fact reveal"><b>0 so'm</b><span>oldindan to'lov</span></div>
-      <div class="fact reveal"><b>Sovg'a</b><span>domen + 1 oy yordam</span></div>
-    </div>
-  </div>
 
   <!-- ============ ISHLARIM ============ -->
   <section id="works" class="works">
     <div class="container">
       <h2 class="works-title reveal">Men yasagan saytlar</h2>
-      <p class="shots-hint reveal">Hammasi hozir ishlab turibdi — rasmni bosing va o'zingiz tekshiring</p>
+      <p class="shots-hint reveal">Hammasi ishlab turibdi — bosib tekshiring</p>
       <div class="shots">
         <a class="shot reveal" href="https://www.buloglibog.uz/" target="_blank" rel="noopener noreferrer" aria-label="Sanatoriya saytini ochish">
           <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Ishlayapti</span>
@@ -1809,20 +1787,11 @@
           <span class="shot-sub">Bepul audit orqali arizalar</span>
         </a>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ KAFOLAT ============ -->
-  <section class="guarantee-wrap">
-    <div class="container">
-      <div class="guarantee reveal">
-        <div class="g-shield" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div>
-          <h2>Siz hech narsa yo'qotmaysiz</h2>
-          <p>Oldindan bir so'm ham to'lamaysiz. Avval saytni ko'rasiz, dizayn yoqmaguncha o'zgartiraman. To'lov — sayt tayyor bo'lib, siz rozi bo'lgandan keyingina.</p>
-        </div>
+      <div class="act reveal">
+        <a href="https://t.me/pila2837?text=Salom!%20Menga%20ham%20shunday%20sayt%20kerak" target="_blank" rel="noopener noreferrer" class="btn btn-primary big-btn" data-track="works">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Menga ham shunday sayt kerak
+        </a>
       </div>
     </div>
   </section>
@@ -1835,18 +1804,24 @@
         <div class="s3 reveal">
           <span class="s3-num">1</span>
           <h3>Telegram'da yozasiz</h3>
-          <p>Biznesingiz va Instagram sahifangizni yuborasiz. Narx va muddatni aytaman.</p>
+          <p>Narx va muddatni o'sha kuni aytaman.</p>
         </div>
         <div class="s3 reveal">
           <span class="s3-num">2</span>
           <h3>3–4 kunda sayt tayyor</h3>
-          <p>Ko'rib chiqasiz. Yoqmagan joyini aytasiz — o'zgartiraman.</p>
+          <p>Yoqmagan joyini o'zgartiraman.</p>
         </div>
         <div class="s3 reveal">
           <span class="s3-num">3</span>
           <h3>Yoqsa — to'laysiz</h3>
-          <p>Domen va hostingni o'zim ulayman. Sayt ishga tushadi, 1 oy yordam — sovg'a.</p>
+          <p>Oldindan 0 so'm. Domen va 1 oy yordam — sovg'a.</p>
         </div>
+      </div>
+      <div class="act reveal">
+        <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="btn btn-primary big-btn" data-track="steps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          1-qadam: Telegram'da yozish
+        </a>
       </div>
     </div>
   </section>
@@ -1859,55 +1834,9 @@
         <div>
           <h3>Men — Muhammadbobur</h3>
           <p class="about-role">Dasturchi · targetolog · AI mutaxassis</p>
-          <p>Saytlarni noldan o'zim yozaman: shablon emas, oylik obuna yo'q. Har bir saytni telefonda tekshiraman, domen va hostingni o'zim sozlayman. Siz faqat ko'rib tasdiqlaysiz — texnik ishlarning hammasi menda.</p>
-          <div class="about-extra">
-            <b>Saytdan tashqari yana:</b>
-            <div class="extra-list">
-              <div class="extra">
-                <span class="ex-ic" aria-hidden="true">🎯</span>
-                <span><b>Target reklama</b><small>Men targetologman — Instagram'da reklama qilib, saytingizga mijoz olib kelaman</small></span>
-              </div>
-              <a class="extra" href="/tools/sanatoriya-hisob" target="_blank" rel="noopener noreferrer">
-                <span class="ex-ic" aria-hidden="true">🤖</span>
-                <span><b>AI mutaxassis</b><small>AI yordamida biznesingiz uchun dastur yasayman — masalan, sanatoriya uchun bemor hisobi. Sinab ko'ring ↗</small></span>
-              </a>
-            </div>
-          </div>
-          <p class="about-geo">📍 O'zbekistonning istalgan joyiga · masofadan</p>
+          <p>Saytni noldan o'zim yozaman. Siz faqat ko'rib tasdiqlaysiz — texnik ishlar menda.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SAVOL-JAVOB ============ -->
-  <section id="faq" class="faq-wrap">
-    <div class="container faq">
-      <h2 class="works-title reveal">Ko'p beriladigan savollar</h2>
-        <details class="faq-item reveal">
-          <summary>Sayt narxi qancha?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Narx biznesingiz va saytda nima bo'lishiga bog'liq. Telegram'da yozing — narx va muddatni o'sha kuniyoq aytaman. Oldindan bir so'm ham to'lamaysiz.</p>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Mendan nima kerak bo'ladi?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Faqat biznesingiz haqida qisqacha ma'lumot va Instagram sahifangiz. Dizayn, matn joylash, domen va hostingni ulash — hammasini o'zim qilaman.</p>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Dizayn yoqmasa-chi?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Yoqmaguncha o'zgartiraman. To'lov faqat sayt tayyor bo'lib, siz rozi bo'lganingizdan keyin.</p>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Har oy to'lov bormi?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Yo'q. Bu shablon yoki oylik obuna emas — sayt noldan, aynan siz uchun yoziladi. Birinchi oy yordam — sovg'a.</p>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Men boshqa shahardaman — bo'ladimi?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Ha. O'zbekistonning istalgan joyiga masofadan ishlayman: hammasi Telegram orqali.</p>
-        </details>
-        <details class="faq-item reveal">
-          <summary>Saytga mijoz qayerdan keladi?<span class="faq-ic" aria-hidden="true"></span></summary>
-          <p>Sayt Instagram sahifangiz va reklamangiz bilan ishlaydi. Men targetologman — xohlasangiz, Instagram reklama bilan saytingizga mijoz ham olib kelaman.</p>
-        </details>
-      <p class="faq-more reveal">Boshqa savol bormi? <a href="https://t.me/pila2837?text=Salom!%20Sayt%20bo'yicha%20savolim%20bor" target="_blank" rel="noopener noreferrer" data-track="faq">Telegram'da so'rang →</a></p>
     </div>
   </section>
 
@@ -1915,7 +1844,7 @@
   <section class="final">
     <div class="container final-cta reveal">
       <h2>Keyingisi — <span class="accent">sizning saytingiz</span></h2>
-      <p>Yozing — narx va muddatni bugunoq bilasiz.</p>
+      <p>Narx va muddatni bugunoq bilasiz.</p>
       <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="btn btn-primary big-btn pulse">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         Telegram'da yozish — @pila2837
