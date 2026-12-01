@@ -102,7 +102,7 @@ if (leadForm) {
     // Shu bosishning o'zida Telegram'ga o'tamiz — popup bloklanmaydi,
     // Instagram ichidagi brauzerda ham Telegram ilovasi ochiladi.
     if (window.trackLead) window.trackLead('sayt-form');
-    const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(formatTelegramText(leadData));
+    const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(window.withSource ? window.withSource(formatTelegramText(leadData)) : formatTelegramText(leadData));
     showOverlay('Loading');
     window.location.href = tgUrl;
     setTimeout(() => showOverlay('Success'), 1200);

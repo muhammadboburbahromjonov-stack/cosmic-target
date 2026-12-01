@@ -38,10 +38,48 @@
     track('Lead', { content_name: source || 'form' });
   };
 
-  // Har qanday Telegram havolasi bosilishi — "Contact"
+  // ---------------------------------------------------------
+  // REKLAMA MANBAI — qaysi reklama mijoz olib kelganini bilish
+  // Reklama havolasiga UTM qo'shing, masalan:
+  //   https://targetbot.uz/?utm_source=instagram&utm_campaign=klinika
+  // Shunda Telegram'ga kelgan xabar oxirida "Manba: instagram · klinika"
+  // yozuvi bo'ladi. Instagram reklamasidan kelganlar (fbclid) UTM'siz
+  // ham "Instagram/Facebook reklama" deb belgilanadi.
+  // ---------------------------------------------------------
+  var SOURCE_KEY = 'mb_source';
+  function readSource() {
+    var q = new URLSearchParams(location.search);
+    var parts = ['utm_source', 'utm_campaign', 'utm_content']
+      .map(function (k) { return (q.get(k) || '').trim().slice(0, 40); })
+      .filter(Boolean);
+    if (parts.length) return parts.join(' · ');
+    if (q.get('fbclid')) return 'Instagram/Facebook reklama';
+    return '';
+  }
+  var source = readSource();
+  try {
+    if (source) sessionStorage.setItem(SOURCE_KEY, source);
+    else source = sessionStorage.getItem(SOURCE_KEY) || '';
+  } catch (e) { /* storage bloklangan — faqat URL'dagi qiymat ishlatiladi */ }
+
+  // Telegram xabariga manba qo'shish (forma va tugmalar uchun)
+  window.withSource = function (text) {
+    return source ? text + '\n\n(Manba: ' + source + ')' : text;
+  };
+
+  // Har qanday Telegram havolasi bosilishi — "Contact" + xabarga manba
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="t.me/"]');
     if (!a) return;
     track('Contact', { content_name: a.dataset.track || a.textContent.trim().slice(0, 40) });
+    if (!source) return;
+    try {
+      var u = new URL(a.href);
+      var text = u.searchParams.get('text') || 'Salom!';
+      if (text.indexOf('(Manba:') === -1) {
+        // encodeURIComponent: bo'sh joy "%20" bo'ladi ("+" emas — Telegram uni plyus deb ko'rsatadi)
+        a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(window.withSource(text));
+      }
+    } catch (err) { /* noto'g'ri havola — o'zgartirmaymiz */ }
   }, true);
 })();

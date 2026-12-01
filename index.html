@@ -1584,6 +1584,22 @@
   /* "Harakatni kamaytirish" yoqilgan telefonlarda ham yumshoq animatsiyalar ishlaydi
      (ko'p Android telefonlar quvvat tejashda buni o'zi yoqadi).
      Faqat katta fon harakatlari to'xtatiladi — pastdagi qoidalarga qarang. */
+  /* ============ SAVOL-JAVOB ============ */
+  .faq-wrap { padding: 50px 0 10px; }
+  .faq { max-width: 760px; background: transparent; }
+  .faq-item { padding: 0; border: 1px solid var(--line); border-radius: 16px; background: rgba(23,21,27,0.8); margin-bottom: 10px; transition: border-color 0.3s var(--ease); }
+  .faq-item[open] { border-color: rgba(255, 94, 46, 0.35); }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; font-weight: 800; font-size: 1.02rem; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 16px; }
+  .faq-ic { position: relative; flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--orange-sf); }
+  .faq-ic::before, .faq-ic::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; border-radius: 2px; background: var(--orange); transition: transform 0.35s var(--ease); }
+  .faq-ic::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-ic::after { transform: rotate(0deg); }
+  .faq-item p { padding: 0 20px 18px; color: var(--ink-2); font-size: 0.95rem; line-height: 1.6; }
+  .faq-more { text-align: center; margin-top: 18px; color: var(--ink-2); }
+  .faq-more a { color: var(--orange-lt); font-weight: 700; }
+
   /* ===========================================================
      SILLIQ HARAKAT — faqat transform/opacity (GPU), og'ir effektsiz
      =========================================================== */
@@ -1657,7 +1673,7 @@
         <img class="logo-img" src="img/logo.webp" alt="" width="40" height="40" />
         <span>Muhammadbobur <span class="sub">Web</span></span>
       </a>
-      <a href="https://t.me/pila2837" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-tg">Telegram</a>
+      <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-tg">Telegram</a>
     </div>
   </nav>
 
@@ -1863,6 +1879,38 @@
     </div>
   </section>
 
+  <!-- ============ SAVOL-JAVOB ============ -->
+  <section id="faq" class="faq-wrap">
+    <div class="container faq">
+      <h2 class="works-title reveal">Ko'p beriladigan savollar</h2>
+        <details class="faq-item reveal">
+          <summary>Sayt narxi qancha?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Narx biznesingiz va saytda nima bo'lishiga bog'liq. Telegram'da yozing — narx va muddatni o'sha kuniyoq aytaman. Oldindan bir so'm ham to'lamaysiz.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Mendan nima kerak bo'ladi?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Faqat biznesingiz haqida qisqacha ma'lumot va Instagram sahifangiz. Dizayn, matn joylash, domen va hostingni ulash — hammasini o'zim qilaman.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Dizayn yoqmasa-chi?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Yoqmaguncha o'zgartiraman. To'lov faqat sayt tayyor bo'lib, siz rozi bo'lganingizdan keyin.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Har oy to'lov bormi?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Yo'q. Bu shablon yoki oylik obuna emas — sayt noldan, aynan siz uchun yoziladi. Birinchi oy yordam — sovg'a.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Men boshqa shahardaman — bo'ladimi?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Ha. O'zbekistonning istalgan joyiga masofadan ishlayman: hammasi Telegram orqali.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Saytga mijoz qayerdan keladi?<span class="faq-ic" aria-hidden="true"></span></summary>
+          <p>Sayt Instagram sahifangiz va reklamangiz bilan ishlaydi. Men targetologman — xohlasangiz, Instagram reklama bilan saytingizga mijoz ham olib kelaman.</p>
+        </details>
+      <p class="faq-more reveal">Boshqa savol bormi? <a href="https://t.me/pila2837?text=Salom!%20Sayt%20bo'yicha%20savolim%20bor" target="_blank" rel="noopener noreferrer" data-track="faq">Telegram'da so'rang →</a></p>
+    </div>
+  </section>
+
   <!-- ============ YAKUNIY CTA ============ -->
   <section class="final">
     <div class="container final-cta reveal">
@@ -1892,7 +1940,7 @@
   </footer>
 
 
-  <script src="analytics.js?v=1"></script>
-  <script src="script.js?v=7"></script>
+  <script src="analytics.js?v=2"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

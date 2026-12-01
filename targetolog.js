@@ -100,7 +100,7 @@ if (leadForm) {
     };
 
     if (window.trackLead) window.trackLead('targetolog-form');
-    const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(formatTelegramText(leadData));
+    const tgUrl = TELEGRAM_URL + '?text=' + encodeURIComponent(window.withSource ? window.withSource(formatTelegramText(leadData)) : formatTelegramText(leadData));
     showOverlay('Loading');
     window.location.href = tgUrl;
     setTimeout(() => showOverlay('Success'), 1200);
