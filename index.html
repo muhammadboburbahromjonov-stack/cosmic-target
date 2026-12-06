@@ -9,6 +9,9 @@
 <meta name="author" content="Muhammadbobur" />
 <title>Muhammadbobur — Sotadigan sayt va Instagram reklama</title>
 <meta name="description" content="Biznesingiz uchun sotadigan sayt (3–4 kunda, to'lov oxirida) va Instagram target reklama. O'zbekiston bo'ylab." />
+<script src="i18n.js?v=2"></script>
+<link rel="alternate" hreflang="uz" href="https://targetbot.uz/" />
+<link rel="alternate" hreflang="ru" href="https://targetbot.uz/?lang=ru" />
 <link rel="canonical" href="https://targetbot.uz/" />
 
 <meta property="og:type" content="website" />
@@ -1531,6 +1534,17 @@
   .tg-bar { transition: transform 0.3s ease, opacity 0.3s ease; }
   .tg-bar.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
 
+  .foot-link { color: inherit; opacity: 0.55; text-decoration: none; }
+  .foot-link:hover { opacity: 1; color: var(--orange-lt); }
+
+  .lang-sw { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); }
+  .lang-sw a { font: 700 12px/1 Inter, system-ui, sans-serif; letter-spacing: 0.04em; padding: 7px 10px; border-radius: 999px; color: rgba(255,255,255,0.6); text-decoration: none; }
+  .lang-sw a.on { background: #ff5e2e; color: #fff; }
+  .lang-sw a:hover:not(.on) { color: #fff; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+
+  @media (max-width: 400px) { .nav .logo > span { display: none; } .nav-right { gap: 8px; } }
+
   /* ============ MOBIL MENYU ============ */
   .mobile-menu {
     display: none;
@@ -1673,6 +1687,34 @@
   @media (prefers-reduced-motion: reduce) {
     .bg-anim .orb { animation: none !important; }
   }
+
+  /* ============ TELEFON: YENGIL REJIM (eng oxirida — hech narsa ustidan yozmasin) ============
+     Telefonda (ayniqsa Instagram ichidagi brauzerda) to'xtovsiz animatsiyalar va ko'p GPU qatlamlari
+     sahifani qotiradi. Shuning uchun telefonda:
+     - harakatlanuvchi fon o'rniga oddiy, qimirlamaydigan gradient;
+     - suzuvchi telefon/belgilar, miltillash, "tirik" nuqta animatsiyalari yo'q;
+     - will-change (alohida GPU qatlami) faqat kerakli joyda.
+     Saqlanadi: almashinuvchi so'z, telefondagi saytlar almashuvi, namuna, paydo bo'lish effekti. */
+  @media (max-width: 900px), (hover: none) {
+    .bg-anim { display: none !important; }
+    body {
+      background:
+        radial-gradient(120% 60% at 0% 0%, rgba(255, 94, 46, 0.16), rgba(255, 94, 46, 0) 60%),
+        radial-gradient(90% 50% at 100% 35%, rgba(255, 138, 76, 0.10), rgba(255, 138, 76, 0) 60%),
+        var(--bg);
+    }
+    .hero::before { display: none !important; }
+    .hero-phone .phone { animation: none !important; transform: rotate(-2deg); will-change: auto; }
+    .chip-a, .chip-b { animation: chipIn 0.6s 0.6s both !important; will-change: auto; }
+    .float-chip { will-change: auto; }
+    .pulse::after, .live-dot::after, .see-demo span { animation: none !important; }
+    .pulse::after { display: none; }
+    .ps, .rot-word, .mock > .mk { will-change: auto; }
+    .ps { transition: opacity 0.6s ease; transform: none !important; }
+    .reveal { transition: opacity 0.5s ease, transform 0.5s ease; }
+    .phone { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+    .tg-bar { box-shadow: 0 6px 18px rgba(255, 94, 46, 0.35); }
+  }
 </style>
 </head>
 <body>
@@ -1694,7 +1736,8 @@
         <img class="logo-img" src="img/logo.webp" alt="" width="40" height="40" />
         <span>Muhammadbobur <span class="sub">Web</span></span>
       </a>
-      <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-tg">Telegram</a>
+      <div class="nav-right"><div class="lang-sw" role="group" aria-label="Til / Язык"><a href="?lang=uz" data-setlang="uz" hreflang="uz">UZ</a><a href="?lang=ru" data-setlang="ru" hreflang="ru">RU</a></div>
+      <a href="https://t.me/pila2837?text=Salom!%20Sayt%20narxini%20bilmoqchi%20edim" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-tg">Telegram</a></div>
     </div>
   </nav>
 
@@ -1898,12 +1941,12 @@
   <footer>
     <div class="container footer-inner">
       <span>MB Web · Muhammadbobur · Sayt va Instagram reklama</span>
-      <p>© 2026</p>
+      <p>© 2026 · <a class="foot-link" href="/narxlar">Narxlar</a></p>
     </div>
   </footer>
 
 
   <script src="analytics.js?v=2"></script>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
